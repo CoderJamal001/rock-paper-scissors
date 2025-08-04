@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Rock Paper Scissors</h1>
+    <div class="buttons">
+        <button onclick="play('rock')">🪨 Rock</button>
+        <button onclick="play('paper')">📄 Paper</button>
+        <button onclick="play('scissors')">✂️ Scissors</button>
+    </div>
+    <div id="result"></div>
+
+    <script>
+        async function play(choice) {
+            const response = await fetch('/play', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ choice })
+            });
+
+            const data = await response.json();
+            document.getElementById('result').innerHTML = `
+                <p>You chose <strong>${data.user}</strong></p>
+                <p>Computer chose <strong>${data.computer}</strong></p>
+                <p>Result: <strong>${data.result.toUpperCase()}</strong></p>
+            `;
+        }
+    </script>
+</body>
+</html>
